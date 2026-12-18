@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azra Naz Ülkü</title>
-<meta name="description" content="Computer engineer in Ankara working on networks, radio and the software around them.">
+<meta name="description" content="Computer engineer in Ankara. Networks and radio, emulators and games, and the software around them.">
+<meta name="theme-color" content="#FDF6F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --cream: #FDF6F0;
@@ -15,104 +16,171 @@
   --blush: #F9D5E0;
   --rose: #F2A7BB;
   --berry: #A85070;
+  --berry-dark: #8f3f5c;
   --plum: #2D1B25;
   --plum-soft: #5a4150;
   --line: #EBD3DA;
-  --serif: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "Fraunces", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 22px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
   margin: 0;
   background: var(--cream);
   color: var(--plum);
   font: 400 1.0625rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--berry); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.12; letter-spacing: -.01em; }
 p { margin: 0 0 1em; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--plum); color: var(--paper); padding: .6rem 1rem; z-index: 50; }
+.skip:focus { left: 1rem; top: 1rem; }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 10; background: rgba(253,246,240,.92); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(253,246,240,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav-name { font-family: var(--serif); font-size: 1.15rem; color: var(--plum); text-decoration: none; }
-.nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
-.nav ul a { color: var(--plum-soft); text-decoration: none; font-size: .95rem; font-weight: 500; }
-.nav ul a:hover { color: var(--berry); }
+.nav-name { font-family: var(--display); font-style: italic; font-size: 1.3rem; color: var(--plum); text-decoration: none; }
+.nav ul { display: flex; gap: 1.7rem; list-style: none; margin: 0; padding: 0; }
+.nav ul a { color: var(--plum-soft); text-decoration: none; font-size: .95rem; font-weight: 500; position: relative; padding: .3rem 0; }
+.nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--rose); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.nav ul a:hover, .nav ul a.active { color: var(--berry); }
+.nav ul a:hover::after, .nav ul a.active::after { transform: scaleX(1); }
+.menu-btn { display: none; background: none; border: 0; padding: .5rem; margin-right: -.5rem; cursor: pointer; color: var(--plum); }
+.menu-btn span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; margin: 5px 0; transition: transform .3s, opacity .3s; }
+.nav.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+.nav.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* hero */
-.hero { padding: 4.5rem 0 3rem; }
+.hero { padding: 4.5rem 0 4rem; position: relative; }
 .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 3rem; align-items: center; }
-.hero h1 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: -.01em; }
-.hero .role { font-size: 1.3rem; color: var(--berry); margin: 1rem 0 1.6rem; font-weight: 500; }
-.hero .intro { max-width: 34em; color: var(--plum-soft); }
+.hello { font-family: var(--mono); font-size: .9rem; color: var(--berry); margin-bottom: 1rem; }
+.hello .caret { display: inline-block; width: .55em; height: 1em; background: var(--rose); vertical-align: -.15em; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero h1 { font-size: clamp(3rem, 7.4vw, 5.6rem); }
+.hero h1 em { font-style: italic; color: var(--berry); font-weight: 500; }
+.hero .role { font-size: 1.28rem; color: var(--berry); margin: 1rem 0 1.5rem; font-weight: 500; }
+.hero .intro { max-width: 35em; color: var(--plum-soft); }
 .hero .intro p:last-child { margin-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-.btn { display: inline-block; padding: .75rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 1.5px solid var(--berry); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 1.5px solid var(--berry); transition: transform .2s ease, background .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(168,80,112,.6); }
 .btn.solid { background: var(--berry); color: var(--paper); }
-.btn.solid:hover { background: #8f3f5c; border-color: #8f3f5c; }
+.btn.solid:hover { background: var(--berry-dark); border-color: var(--berry-dark); }
 .btn.ghost { color: var(--berry); }
 .btn.ghost:hover { background: var(--blush); }
+.btn svg { width: 16px; height: 16px; }
+
 .cat { justify-self: center; position: relative; }
 .cat::before { content: ""; position: absolute; inset: 8% -18% -4%; background: radial-gradient(closest-side, var(--blush), rgba(249,213,224,0)); z-index: -1; }
 .cat img { width: 300px; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 18px 30px rgba(168,80,112,.18)); }
+.cat .ring { position: absolute; left: 50%; top: 48%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border: 1.5px solid var(--rose); border-radius: 50%; opacity: 0; animation: ping 4.5s ease-out infinite; z-index: -1; }
+.cat .ring:nth-child(2) { animation-delay: 1.5s; }
+.cat .ring:nth-child(3) { animation-delay: 3s; }
 @keyframes float { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@keyframes ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+
+.facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.2rem; padding: 0; list-style: none; }
+.facts li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; font-size: .88rem; color: var(--plum-soft); }
 
 /* sections */
-section { padding: 4.5rem 0; }
+section { padding: 5rem 0; }
 section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.sec-head { margin-bottom: 2.4rem; max-width: 40em; }
-.sec-head h2 { font-size: clamp(2rem, 4vw, 2.6rem); }
-.sec-head p { color: var(--plum-soft); margin: .7rem 0 0; }
+.sec-head { margin-bottom: 2.6rem; max-width: 42em; }
+.sec-head .num { font-family: var(--mono); font-size: .85rem; color: var(--berry); display: block; margin-bottom: .4rem; }
+.sec-head h2 { font-size: clamp(2.1rem, 4.4vw, 2.9rem); }
+.sec-head p { color: var(--plum-soft); margin: .8rem 0 0; }
 
-/* experience */
-.jobs { display: grid; gap: 2.2rem; }
-.job { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
-.job .when { color: var(--plum-soft); font-size: .95rem; padding-top: .2rem; }
-.job h3 { font-size: 1.35rem; }
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+
+/* featured projects */
+.feature { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: start; background: var(--paper); border: 1.5px solid var(--rose); border-radius: var(--radius); padding: 2.4rem; position: relative; overflow: hidden; }
+.feature + .feature { margin-top: 2.4rem; }
+.feature.flip { grid-template-columns: .95fr 1.05fr; }
+.feature.flip > figure { order: -1; }
+.feature .kind { font-family: var(--mono); color: var(--berry); font-size: .85rem; margin-bottom: .6rem; }
+.feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); margin-bottom: 1rem; }
+.feature .lede { color: var(--plum); font-size: 1.08rem; }
+.feature p { color: var(--plum-soft); }
+.points { padding-left: 1.1rem; color: var(--plum-soft); margin: 0 0 1.4rem; }
+.points li { margin-bottom: .4rem; }
+.points li::marker { color: var(--rose); }
+.tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.tags li { font-family: var(--mono); font-size: .78rem; background: var(--cream); border: 1px solid var(--line); color: var(--plum-soft); padding: .2rem .6rem; border-radius: 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 0 0 1.6rem; }
+.stat { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; }
+.stat b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--berry); line-height: 1.1; }
+.stat span { font-size: .82rem; color: var(--plum-soft); line-height: 1.35; display: block; margin-top: .2rem; }
+details.more-info { border-top: 1px solid var(--line); margin: 0 0 1.5rem; }
+details.more-info summary { cursor: pointer; list-style: none; padding: .9rem 0; font-weight: 600; color: var(--plum); display: flex; align-items: center; justify-content: space-between; }
+details.more-info summary::-webkit-details-marker { display: none; }
+details.more-info summary::after { content: "+"; font-family: var(--mono); color: var(--berry); font-size: 1.2rem; transition: transform .3s; }
+details.more-info[open] summary::after { transform: rotate(45deg); }
+details.more-info .body { color: var(--plum-soft); padding-bottom: .4rem; animation: open .4s ease; }
+details.more-info ol { padding-left: 1.2rem; margin: 0; }
+details.more-info li { margin-bottom: .5rem; }
+@keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+figure { margin: 0; }
+.screen { background: var(--cream); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
+.screen .bar { display: flex; gap: 6px; padding: .6rem .8rem; border-bottom: 1px solid var(--line); background: var(--paper); align-items: center; }
+.screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.screen .bar span { font-family: var(--mono); font-size: .72rem; color: var(--plum-soft); margin-left: .5rem; }
+.screen canvas, .screen svg { width: 100%; height: auto; display: block; }
+.hud { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; color: var(--plum-soft); padding: .55rem .8rem; border-top: 1px solid var(--line); background: var(--paper); }
+.hud .log { color: var(--berry); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+figcaption { font-size: .88rem; color: var(--plum-soft); margin-top: .7rem; line-height: 1.5; }
+.legend { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--plum-soft); margin-top: .7rem; }
+.legend .ramp { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F9D5E0, #F2A7BB, #C4788A, #A85070, #6e2b45); }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.4rem; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; transition: transform .3s ease, border-color .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-4px); border-color: var(--rose); box-shadow: 0 18px 36px -26px rgba(168,80,112,.55); }
+.card .kind { font-family: var(--mono); color: var(--berry); font-size: .8rem; }
+.card h3 { font-size: 1.55rem; margin: .35rem 0 .7rem; }
+.card p { color: var(--plum-soft); }
+.card .tags { margin-bottom: 0; }
+
+/* experience timeline */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: .4rem; bottom: .4rem; width: 2px; background: var(--line); }
+.timeline .fill { position: absolute; left: 6px; top: .4rem; width: 2px; height: 0; background: var(--rose); transition: height .2s linear; }
+.job { position: relative; display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding-bottom: 2.4rem; }
+.job:last-child { padding-bottom: 0; }
+.job::before { content: ""; position: absolute; left: calc(-2rem + 1px); top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--rose); }
+section.alt .job::before { background: var(--paper); }
+.job .when { color: var(--plum-soft); font-size: .93rem; padding-top: .15rem; }
+.job h3 { font-size: 1.4rem; }
 .job .title { color: var(--berry); font-weight: 500; margin: .15rem 0 .5rem; }
 .job ul { margin: 0; padding-left: 1.1rem; color: var(--plum-soft); max-width: 42em; }
 .job li { margin-bottom: .3rem; }
 .job li::marker { color: var(--rose); }
 
-/* featured project */
-.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; background: var(--paper); border: 1.5px solid var(--rose); border-radius: 22px; padding: 2.4rem; }
-.feature .kind { color: var(--berry); font-weight: 600; margin-bottom: .5rem; }
-.feature h3 { font-size: 2rem; margin-bottom: 1rem; }
-.feature p { color: var(--plum-soft); }
-.feature ul { padding-left: 1.1rem; color: var(--plum-soft); margin: 0 0 1.4rem; }
-.feature li { margin-bottom: .35rem; }
-.feature li::marker { color: var(--rose); }
-.stack { color: var(--plum-soft); font-size: .95rem; margin-bottom: 1.4rem; }
-.stack b { color: var(--plum); font-weight: 600; }
-figure { margin: 0; }
-.walk { background: var(--cream); border-radius: 16px; border: 1px solid var(--line); }
-.walk svg { width: 100%; height: auto; display: block; }
-figcaption { font-size: .88rem; color: var(--plum-soft); margin-top: .7rem; line-height: 1.5; }
-.legend { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--plum-soft); margin-top: .6rem; }
-.legend .ramp { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F9D5E0, #F2A7BB, #C4788A, #A85070, #6e2b45); }
-
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 3rem; }
-.more article { border-top: 2px solid var(--rose); padding-top: 1.2rem; }
-.more .kind { color: var(--berry); font-weight: 600; font-size: .95rem; }
-.more h3 { font-size: 1.5rem; margin: .3rem 0 .7rem; }
-.more p { color: var(--plum-soft); }
-
 /* skills */
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.6rem; }
-.skills h3 { font-size: 1.2rem; margin-bottom: .5rem; }
-.skills p { color: var(--plum-soft); margin: 0; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.skill { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; }
+.skill h3 { font-size: 1.2rem; margin-bottom: .8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.chips li { font-size: .85rem; color: var(--plum-soft); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; transition: background .2s, color .2s, border-color .2s; }
+.chips li:hover { background: var(--blush); border-color: var(--rose); color: var(--plum); }
 
 /* certs + life */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
-.two h3 { font-size: 1.5rem; margin-bottom: 1.2rem; }
+.two h3 { font-size: 1.55rem; margin-bottom: 1.2rem; }
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { padding: .9rem 0; border-bottom: 1px solid var(--line); }
 .list li:first-child { border-top: 1px solid var(--line); }
@@ -123,71 +191,97 @@ figcaption { font-size: .88rem; color: var(--plum-soft); margin-top: .7rem; line
 .music { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: start; }
 .music .note { color: var(--plum-soft); }
 .vinyl { width: 150px; margin-top: 1.5rem; animation: spin 9s linear infinite; }
+.vinyl:hover { animation-duration: 3s; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .playlists { display: grid; gap: 1rem; }
 .playlists iframe { width: 100%; border: 0; border-radius: 14px; display: block; }
 
 /* contact */
-.contact { background: var(--blush); }
-.contact .wrap { max-width: 760px; text-align: center; }
-.contact h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+.contact { background: var(--blush); position: relative; overflow: hidden; }
+.contact .wrap { max-width: 760px; text-align: center; position: relative; }
+.contact h2 { font-size: clamp(2.2rem, 4.4vw, 3rem); margin-bottom: 1rem; }
 .contact p { color: var(--plum-soft); }
 .contact .actions { justify-content: center; }
 .contact .btn.ghost:hover { background: var(--paper); }
+.contact .yarn { position: absolute; width: 90px; right: 6%; top: 18%; opacity: .55; animation: float 6s ease-in-out infinite; }
 
 footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size: .92rem; }
 
-@media (max-width: 880px) {
-  .nav ul { gap: 1rem; }
-  .nav ul li.wide { display: none; }
-  .hero { padding-top: 2.5rem; }
+@media (max-width: 900px) {
+  .menu-btn { display: block; }
+  .nav ul { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: .4rem 1.5rem 1rem; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  .nav.open ul { opacity: 1; transform: none; pointer-events: auto; }
+  .nav ul a { display: block; padding: .75rem 0; font-size: 1.05rem; }
+  .nav ul a::after { display: none; }
+  .hero { padding: 2.5rem 0 3rem; }
   .hero .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
   .cat { order: -1; }
   .cat img { width: 170px; }
-  .job { grid-template-columns: 1fr; gap: .3rem; }
-  .feature { grid-template-columns: 1fr; padding: 1.5rem; gap: 2rem; }
-  .more, .two, .music { grid-template-columns: 1fr; }
+  .cat .ring { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.8rem; }
+  .feature.flip > figure { order: 0; }
+  .cards, .two, .music { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr 1fr; }
+  .job { grid-template-columns: 1fr; gap: .2rem; }
+  section { padding: 3.8rem 0; }
 }
-@media (max-width: 540px) { .skills { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .skills { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
+  .stat { padding: .6rem; }
+  .stat b { font-size: 1.3rem; }
+  .stat span { font-size: .74rem; }
+  .contact .yarn { display: none; }
+  .btn { padding: .7rem 1.2rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cat img, .vinyl { animation: none; }
+  .cat img, .vinyl, .cat .ring, .hello .caret, .contact .yarn { animation: none; }
+  .cat .ring { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
-    <a class="nav-name" href="https://www.linkedin.com/in/azranazulku/" target="_blank" rel="noopener" title="Azra on LinkedIn">cleopatra</a>
-    <ul>
-      <li class="wide"><a href="#work">Experience</a></li>
+    <a class="nav-name" href="#top">cleopatra</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navList"><span></span><span></span><span></span></button>
+    <ul id="navList">
       <li><a href="#projects">Projects</a></li>
-      <li class="wide"><a href="#skills">Skills</a></li>
-      <li class="wide"><a href="#music">Music</a></li>
+      <li><a href="#work">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#music">Music</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main id="top">
-
-<header class="hero">
+<main id="main">
+<header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Azra Naz Ülkü</h1>
+      <p class="hello">hello, world<span class="caret" aria-hidden="true"></span></p>
+      <h1>Azra Naz <em>Ülkü</em></h1>
       <p class="role">Computer engineer. Networks, radio, and the software around them.</p>
       <div class="intro">
         <p>I spent a year at Nokia planning microwave links and watching live RAN performance. Somewhere in there I started wanting to measure the radio myself instead of only reading reports about it, so I built a small survey rig with a Raspberry Pi, an Arduino and a GPS module and went walking with it.</p>
-        <p>I like work where code meets something physical: a link budget that has to close, a GPS fix that won't come, a dashboard someone actually uses outside. I'm looking for network, RF, AI or cloud roles in Istanbul, Ankara or Europe.</p>
+        <p>Lately I have been going one level lower: my newest project is a game where bots run on a RISC-V emulator I wrote, so every match is fair and can be replayed bit for bit. I'm looking for network, RF, software, AI or cloud roles in Istanbul, Ankara or Europe.</p>
       </div>
       <div class="actions">
         <a class="btn solid" href="#projects">See my projects</a>
         <a class="btn ghost" href="Azra_Naz_Ulku_CV.pdf" download>Download my CV</a>
       </div>
+      <ul class="facts" aria-label="Quick facts">
+        <li>B.Sc. Computer Engineering, Atılım 2026</li>
+        <li>Ankara, moving to Istanbul</li>
+        <li>Turkish, English C1, German A2</li>
+      </ul>
     </div>
     <div class="cat">
+      <span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
       <picture>
         <source srcset="cat.webp" type="image/webp">
         <img src="cat.png" width="393" height="504" alt="Watercolor drawing of my black and white cat">
@@ -196,13 +290,123 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
   </div>
 </header>
 
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">01</span>
+      <h2>Projects</h2>
+      <p>Two things I built end to end, from the first line to the tests that keep them honest, and a couple of smaller ones.</p>
+    </div>
+
+    <article class="feature reveal">
+      <div>
+        <p class="kind">Independent project, 2026</p>
+        <h3>Bot Arena</h3>
+        <p class="lede">A programming game: you write a tank bot in C or Rust, and it fights other bots inside a RISC-V emulator built for this project.</p>
+        <p>Running strangers' code safely is the whole point. The emulator is the cage: a bot can only reach the outside through five system calls, every bot gets the same instruction budget per turn, and the same seed always plays the same match, so replays and cheat checks come for free.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="49">49</b><span>of 51 official RISC-V tests passed</span></div>
+          <div class="stat"><b data-count="100000">100,000</b><span>instructions per turn, for everyone</span></div>
+          <div class="stat"><b>0</b><span>network access for bot code</span></div>
+        </div>
+        <details class="more-info">
+          <summary>How a match works</summary>
+          <div class="body">
+            <ol>
+              <li>Each turn, both bots read what their tank can see through a <code>get_state</code> call.</li>
+              <li>They think inside their own emulated machine until they pick an action or run out of budget.</li>
+              <li>The engine applies both moves at once, movement first and then shots.</li>
+              <li>The replay stores only the seed and the moves, and the browser plays it back with the same engine compiled to WebAssembly.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="more-info">
+          <summary>Security, since bots are untrusted</summary>
+          <div class="body">
+            <p>The emulator has no unsafe Rust and turns every bad instruction or memory access into a trap instead of a crash. It is fuzzed on every push. In the full version, bots run in a separate container with no network, no secrets and no access to stored files, and each match gets its own process with time and memory limits. Login is GitHub OAuth with state and PKCE, sessions are hashed, and every change needs a CSRF token.</p>
+          </div>
+        </details>
+        <ul class="tags" aria-label="Built with">
+          <li>Rust</li><li>RISC-V</li><li>WebAssembly</li><li>Angular</li><li>Axum</li><li>PostgreSQL</li><li>Docker Compose</li><li>GitHub Actions</li><li>cargo-fuzz</li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn solid" href="https://azranazulku.github.io/bot-arena/">Play it in your browser</a>
+          <a class="btn ghost" href="https://github.com/azranazulku/bot-arena">Source on GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>hunter vs spinner, seed 2</span></div>
+          <canvas id="arena" width="480" height="480" role="img" aria-label="Animated sketch of a match: one tank circles around and fires at another tank that keeps turning in place"></canvas>
+          <div class="hud" aria-hidden="true"><span id="turn">turn 1</span><span class="log" id="log">searching: heading to (12,12)</span></div>
+        </div>
+        <figcaption>A loop drawn for this page to show the idea. The real matches are in the playground, where you can upload your own bot.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature flip reveal">
+      <div>
+        <p class="kind">Independent project, 2026</p>
+        <h3>RF Coverage Survey</h3>
+        <p class="lede">Can a machine learning model predict Wi-Fi signal strength better than the textbook propagation models, and does that still hold when you test it fairly?</p>
+        <p>I built the whole system to find out, from the GPS wiring to the evaluation.</p>
+        <ul class="points">
+          <li>A Raspberry Pi 4 reads GPS from an Arduino and NEO-6M module and logs signal strength, satellites and HDOP every second.</li>
+          <li>I control it from my phone: start a walk, hold still for repeatability tests, check the weather and the Pi's power and temperature.</li>
+          <li>The dashboard compares Random Forest, kNN and friends against Okumura-Hata, COST-231, free-space loss and a fitted log-distance line, using spatial cross-validation so the models can't cheat by memorising nearby points.</li>
+          <li>Every push runs tests and security scans: Ruff, Bandit, pip-audit, Gitleaks and CodeQL.</li>
+        </ul>
+        <ul class="tags" aria-label="Built with">
+          <li>Python</li><li>Flask</li><li>scikit-learn</li><li>SQLite</li><li>Leaflet</li><li>Raspberry Pi 4</li><li>Arduino</li><li>NEO-6M GPS</li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn solid" href="https://github.com/azranazulku/rf-coverage-project">Open on GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>survey walk</span></div>
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="walkTitle">
+            <title id="walkTitle">Sketch of a survey walk: readings get weaker as the path moves away from the hotspot</title>
+            <g id="grid" stroke="#EBD3DA" stroke-width="1"></g>
+            <g id="dots"></g>
+            <circle cx="70" cy="230" r="9" fill="#2D1B25"/>
+            <circle class="pulse" cx="70" cy="230" r="20" fill="none" stroke="#2D1B25" stroke-width="1.2" opacity=".35"/>
+            <circle cx="70" cy="230" r="34" fill="none" stroke="#2D1B25" stroke-width="1" opacity=".18"/>
+            <text x="70" y="275" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#5a4150">hotspot</text>
+          </svg>
+        </div>
+        <div class="legend"><span>weak</span><span class="ramp" aria-hidden="true"></span><span>strong</span></div>
+        <figcaption>How a walk looks on the map: each dot is one GPS-tagged reading, coloured by signal strength. Drawn for this page, not real data.</figcaption>
+      </figure>
+    </article>
+
+    <div class="cards">
+      <article class="card reveal">
+        <p class="kind">Graduation project, Atılım University</p>
+        <h3>X-Cardia</h3>
+        <p>Heart disease risk prediction that looks at a chest X-ray and the patient's clinical data together. I built the deep learning models and the FastAPI backend behind a mobile-first interface.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Deep learning</li><li>Computer vision</li></ul>
+      </article>
+      <article class="card reveal d1">
+        <p class="kind">Internal tool at Nokia</p>
+        <h3>Field Form App</h3>
+        <p>A Power Apps form for field and planning engineers. Each submission goes straight into SharePoint, starts an approval chain and sends the email alerts, so nobody retypes anything.</p>
+        <ul class="tags" aria-label="Built with"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="work" class="alt">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
+      <span class="num">02</span>
       <h2>Experience</h2>
     </div>
-    <div class="jobs">
-      <div class="job">
+    <div class="timeline" id="timeline">
+      <span class="fill" id="timelineFill" aria-hidden="true"></span>
+      <div class="job reveal">
         <div class="when">Jan 2026 to Apr 2026<br>Ankara</div>
         <div>
           <h3>Nokia</h3>
@@ -214,7 +418,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job reveal">
         <div class="when">May 2025 to Jan 2026<br>Ankara</div>
         <div>
           <h3>Nokia</h3>
@@ -226,7 +430,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job reveal">
         <div class="when">Jul 2024 to Sep 2024<br>Ankara</div>
         <div>
           <h3>Business Intelligence Bridge</h3>
@@ -237,7 +441,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job reveal">
         <div class="when">Jul 2023 to Aug 2023</div>
         <div>
           <h3>BYGO</h3>
@@ -251,81 +455,26 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
   </div>
 </section>
 
-<section id="projects">
+<section id="skills">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Projects</h2>
-    </div>
-
-    <div class="feature">
-      <div>
-        <p class="kind">Independent project, 2026</p>
-        <h3>RF Coverage Survey</h3>
-        <p>Can a machine learning model predict Wi-Fi signal strength better than the textbook propagation models, and does that still hold when you test it fairly? I built the whole system to find out.</p>
-        <ul>
-          <li>A Raspberry Pi 4 reads GPS from an Arduino and NEO-6M module and logs signal strength, satellites and HDOP every second.</li>
-          <li>I control it from my phone: start a walk, hold still for repeatability tests, check the weather and the Pi's power and temperature.</li>
-          <li>The dashboard compares Random Forest, kNN and friends against Okumura-Hata, COST-231, free-space loss and a fitted log-distance line, using spatial cross-validation so the models can't cheat by memorising nearby points.</li>
-          <li>The repo runs tests and security scans on every push: Ruff, Bandit, pip-audit, Gitleaks and CodeQL.</li>
-        </ul>
-        <p class="stack"><b>Built with</b> Python, Flask, scikit-learn, SQLite, Leaflet, Raspberry Pi 4, Arduino Uno, NEO-6M GPS, GitHub Actions</p>
-        <div class="actions" style="margin-top:0">
-          <a class="btn solid" href="https://github.com/azranazulku/rf-coverage-project">Open on GitHub</a>
-        </div>
-      </div>
-      <figure>
-        <div class="walk">
-          <svg viewBox="0 0 400 300" role="img" aria-labelledby="walkTitle">
-            <title id="walkTitle">Sketch of a survey walk: readings get weaker as the path moves away from the hotspot</title>
-            <g id="grid" stroke="#EBD3DA" stroke-width="1"></g>
-            <g id="dots"></g>
-            <circle cx="70" cy="230" r="9" fill="#2D1B25"/>
-            <circle cx="70" cy="230" r="20" fill="none" stroke="#2D1B25" stroke-width="1.2" opacity=".35"/>
-            <circle cx="70" cy="230" r="34" fill="none" stroke="#2D1B25" stroke-width="1" opacity=".18"/>
-            <text x="70" y="275" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#5a4150">hotspot</text>
-          </svg>
-        </div>
-        <div class="legend"><span>weak</span><span class="ramp" aria-hidden="true"></span><span>strong</span></div>
-        <figcaption>A sketch of how a walk looks on the map: each dot is one GPS-tagged reading, coloured by signal strength. Drawn for this page, not real data. My field results go here once they are in.</figcaption>
-      </figure>
-    </div>
-
-    <div class="more">
-      <article>
-        <p class="kind">Graduation project, Atılım University</p>
-        <h3>X-Cardia</h3>
-        <p>Heart disease risk prediction that looks at a chest X-ray and the patient's clinical data together. I built the deep learning models and the FastAPI backend behind a mobile-first interface.</p>
-        <p class="stack"><b>Built with</b> Python, FastAPI, deep learning, computer vision</p>
-      </article>
-      <article>
-        <p class="kind">Internal tool at Nokia</p>
-        <h3>Field Form App</h3>
-        <p>A Power Apps form for field and planning engineers. Each submission goes straight into SharePoint, starts an approval chain and sends the email alerts, so nobody retypes anything.</p>
-        <p class="stack"><b>Built with</b> Power Apps, Power Automate, SharePoint</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="skills" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
+      <span class="num">03</span>
       <h2>Skills</h2>
     </div>
     <div class="skills">
-      <div><h3>Networks and radio</h3><p>4G/LTE and 5G RAN planning, RF optimization, propagation models, microwave link budgets, TCP/IP, OSPF, BGP, VLAN, IP/MPLS, Wavence, NSP, NFM-P</p></div>
-      <div><h3>AI and data</h3><p>scikit-learn, deep learning, computer vision, multimodal models, spatial cross-validation, Gemini API, Azure AI</p></div>
-      <div><h3>Cloud and DevOps</h3><p>Docker, Kubernetes, AWS, Azure, GitHub Actions, Linux, systemd, SSH</p></div>
-      <div><h3>Software</h3><p>Python, C#, C++, Java, TypeScript, SQL, FastAPI, Flask, Angular, PostgreSQL, SQLite</p></div>
-      <div><h3>Hardware</h3><p>Raspberry Pi, Arduino, GPS modules and NMEA, serial and UART</p></div>
-      <div><h3>Languages</h3><p>Turkish (native), English (C1), German (A2)</p></div>
+      <div class="skill reveal"><h3>Networks and radio</h3><ul class="chips"><li>4G/LTE and 5G RAN planning</li><li>RF optimization</li><li>Propagation models</li><li>Microwave link budgets</li><li>TCP/IP</li><li>OSPF</li><li>BGP</li><li>VLAN</li><li>IP/MPLS</li><li>Wavence</li><li>NSP</li><li>NFM-P</li></ul></div>
+      <div class="skill reveal d1"><h3>Software</h3><ul class="chips"><li>Python</li><li>Rust</li><li>C#</li><li>C++</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>Axum</li><li>Angular</li><li>WebAssembly</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+      <div class="skill reveal d2"><h3>Systems and security</h3><ul class="chips"><li>RISC-V</li><li>Emulators</li><li>Sandboxing</li><li>Fuzzing</li><li>OAuth</li><li>Linux</li><li>systemd</li><li>SSH</li></ul></div>
+      <div class="skill reveal"><h3>Cloud and DevOps</h3><ul class="chips"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>AWS</li><li>Azure</li><li>GitHub Actions</li><li>CodeQL</li><li>Dependabot</li></ul></div>
+      <div class="skill reveal d1"><h3>AI and data</h3><ul class="chips"><li>scikit-learn</li><li>Deep learning</li><li>Computer vision</li><li>Multimodal models</li><li>Spatial cross-validation</li><li>Gemini API</li><li>Azure AI</li></ul></div>
+      <div class="skill reveal d2"><h3>Hardware</h3><ul class="chips"><li>Raspberry Pi</li><li>Arduino</li><li>GPS and NMEA</li><li>Serial and UART</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="certs">
+<section id="certs" class="alt">
   <div class="wrap two">
-    <div>
+    <div class="reveal">
       <h3>Certificates</h3>
       <ul class="list">
         <li><div class="name">NCSA SRAN Solution Certification</div><div class="meta">Nokia, GS40-SRAN exam, Feb 2026</div></li>
@@ -334,7 +483,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
         <li><div class="name">Women in AI Hackathon</div><div class="meta">Microsoft and Coderspace, Mar 2024. We built and pitched an AI solution on Azure in a weekend.</div></li>
       </ul>
     </div>
-    <div>
+    <div class="reveal d1">
       <h3>Outside of work</h3>
       <ul class="list">
         <li><div class="name">Volleyball</div><div class="meta">I play competitively. It's where I switch my head off.</div></li>
@@ -345,10 +494,11 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
   </div>
 </section>
 
-<section id="music" class="alt">
+<section id="music">
   <div class="wrap music">
-    <div>
+    <div class="reveal">
       <div class="sec-head" style="margin-bottom:1.2rem">
+        <span class="num">04</span>
         <h2>On repeat</h2>
       </div>
       <p class="note">Indie pop, lo-fi, a bit of chill R&amp;B, and whatever I had on during the last late-night debugging session. Recommendations are welcome.</p>
@@ -363,7 +513,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
         <path d="M30 35 Q50 25 60 40" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".18"/>
       </svg>
     </div>
-    <div class="playlists">
+    <div class="playlists reveal d1">
       <iframe title="Spotify playlist 1" src="https://open.spotify.com/embed/playlist/41TIePhHmWPCnP51RVpLbE" height="352" loading="lazy" allow="encrypted-media"></iframe>
       <iframe title="Spotify playlist 2" src="https://open.spotify.com/embed/playlist/3rFyAzsqUkDi3QqQdGkvuP" height="352" loading="lazy" allow="encrypted-media"></iframe>
       <iframe title="Spotify playlist 3" src="https://open.spotify.com/embed/playlist/4yVinm8DDq5w8cBODVCqk6" height="352" loading="lazy" allow="encrypted-media"></iframe>
@@ -372,25 +522,90 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
 </section>
 
 <section id="contact" class="contact">
-  <div class="wrap">
+  <svg class="yarn" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="40" fill="#F2A7BB"/>
+    <path d="M18 38 Q50 20 82 40 M14 54 Q50 34 86 56 M20 70 Q52 50 80 72 M34 14 Q28 50 40 88 M58 12 Q70 50 62 90" fill="none" stroke="#A85070" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    <path d="M86 60 Q98 70 90 84 Q84 94 96 98" fill="none" stroke="#A85070" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap reveal">
     <h2>Say hello</h2>
-    <p>If you are hiring, want to talk about radio planning or ML evaluation, or just have a playlist for me, LinkedIn is the fastest way to reach me.</p>
+    <p>If you are hiring, want to talk about radio planning, emulators or ML evaluation, or just have a playlist for me, LinkedIn is the fastest way to reach me.</p>
     <div class="actions">
       <a class="btn solid" href="https://www.linkedin.com/in/azranazulku/">Message me on LinkedIn</a>
       <a class="btn ghost" href="https://github.com/azranazulku">See my GitHub</a>
     </div>
   </div>
 </section>
-
 </main>
 
 <footer>Designed and built by cleopatra, with a cat supervising.</footer>
 
 <script>
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Survey-walk sketch: a fixed pseudo-random path, colour by distance from the hotspot.
+  // Nav: border on scroll, mobile menu, current section.
+  const nav = document.getElementById('nav');
+  const btn = document.getElementById('menuBtn');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+  const links = [...nav.querySelectorAll('ul a')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['projects', 'work', 'skills', 'music', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // Reveal on scroll.
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // Count the stats up once they are visible.
+  const counters = document.querySelectorAll('[data-count]');
+  const countIo = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    countIo.unobserve(e.target);
+    const end = +e.target.dataset.count;
+    if (reduce) return;
+    const t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 1200);
+      e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  counters.forEach(c => countIo.observe(c));
+
+  // Timeline line that fills as you scroll past it.
+  const tl = document.getElementById('timeline');
+  const fill = document.getElementById('timelineFill');
+  const onScroll = () => {
+    const r = tl.getBoundingClientRect();
+    const k = Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / r.height));
+    fill.style.height = (k * (r.height - 12)) + 'px';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Survey walk: dots appear one by one along a made-up path, coloured by distance from the hotspot.
   (function () {
     const ns = 'http://www.w3.org/2000/svg';
     const grid = document.getElementById('grid');
@@ -405,11 +620,11 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
       grid.appendChild(l);
     }
     const ramp = ['#6e2b45', '#A85070', '#C4788A', '#F2A7BB', '#F9D5E0'];
-    // Waypoints of a made-up walk: out along a street, round a block, and back.
     const pts = [[95,215],[140,190],[190,175],[240,150],[285,110],[320,70],[355,60],[365,105],[350,160],[330,215],[290,250],[235,262],[180,255],[130,245]];
     let seed = 11;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const g = document.getElementById('dots');
+    const dots = [];
     for (let k = 0; k < pts.length - 1; k++) {
       const [x0, y0] = pts[k], [x1, y1] = pts[k + 1];
       const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 15));
@@ -424,9 +639,112 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
         c.setAttribute('r', 5); c.setAttribute('fill', ramp[idx]);
         c.setAttribute('stroke', '#FDF6F0'); c.setAttribute('stroke-width', 2);
         g.appendChild(c);
+        dots.push(c);
       }
     }
+    if (reduce) return;
+    dots.forEach(c => { c.style.opacity = 0; c.style.transition = 'opacity .4s ease'; });
+    const io = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      dots.forEach((c, i) => setTimeout(() => { c.style.opacity = 1; }, 90 * i));
+    }, { threshold: .4 });
+    io.observe(g.ownerSVGElement);
   })();
+
+  // Arena sketch: one tank walks around the walls and fires at a tank that keeps turning left.
+  (function () {
+    const cv = document.getElementById('arena');
+    const ctx = cv.getContext('2d');
+    const N = 16, S = cv.width / N;
+    const turnEl = document.getElementById('turn'), logEl = document.getElementById('log');
+    const walls = new Set(['3,3','4,3','5,3','3,4','10,2','10,3','10,4','7,7','8,7','8,8','12,9','13,9','2,10','2,11','3,11','6,12','7,12','11,13','11,14','13,5','14,5']);
+    // Hunter route as tile steps; it ends on the spinner's right side.
+    const route = [[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[8,2],[8,3],[8,4],[8,5],[9,5],[10,5],[11,5],[11,6],[11,7],[11,8],[10,8],[10,9],[10,10],[10,11],[10,12]];
+    const target = [13, 12];
+    const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
+    const css = getComputedStyle(document.documentElement);
+    const col = n => css.getPropertyValue(n).trim();
+    let tick = 0, last = 0, running = false;
+
+    function tankAt(x, y, d, fillCol, label) {
+      const cx = x * S + S / 2, cy = y * S + S / 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(d * Math.PI / 2);
+      ctx.fillStyle = fillCol;
+      ctx.beginPath(); ctx.roundRect(-S * .36, -S * .36, S * .72, S * .72, 5); ctx.fill();
+      ctx.fillStyle = col('--paper');
+      ctx.fillRect(-2, -S * .55, 4, S * .35);
+      ctx.restore();
+      ctx.fillStyle = col('--paper');
+      ctx.font = '600 ' + Math.round(S * .38) + 'px IBM Plex Mono, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, cx, cy + 1);
+    }
+    function cone(x, y, d, fillCol) {
+      ctx.fillStyle = fillCol;
+      const [dx, dy] = dirs[d];
+      for (let k = 1; k <= 5; k++) {
+        for (let s = -k + 1; s <= k - 1; s++) {
+          const tx = x + dx * k + (dy ? s : 0), ty = y + dy * k + (dx ? s : 0);
+          if (tx < 0 || ty < 0 || tx >= N || ty >= N || walls.has(tx + ',' + ty)) continue;
+          ctx.fillRect(tx * S + 1, ty * S + 1, S - 2, S - 2);
+        }
+      }
+    }
+    function frame() {
+      const total = route.length + 10;
+      const t = tick % total;
+      const i = Math.min(t, route.length - 1);
+      const [hx, hy] = route[i];
+      const prev = route[Math.max(0, i - 1)];
+      let hd = hx > prev[0] ? 1 : hx < prev[0] ? 3 : hy > prev[1] ? 2 : 0;
+      if (i === 0) hd = 1;
+      const aiming = t >= route.length;
+      if (aiming) hd = 1;
+      const sd = ((-t % 4) + 4) % 4;
+      const hits = aiming ? Math.min(3, Math.floor((t - route.length) / 3) + 1) : 0;
+
+      ctx.fillStyle = col('--cream'); ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = col('--line'); ctx.lineWidth = 1;
+      for (let k = 1; k < N; k++) {
+        ctx.beginPath(); ctx.moveTo(k * S + .5, 0); ctx.lineTo(k * S + .5, cv.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, k * S + .5); ctx.lineTo(cv.width, k * S + .5); ctx.stroke();
+      }
+      cone(hx, hy, hd, 'rgba(168,80,112,.13)');
+      cone(target[0], target[1], sd, 'rgba(45,27,37,.08)');
+      ctx.fillStyle = '#c9a9b5';
+      walls.forEach(w => { const [x, y] = w.split(',').map(Number); ctx.fillRect(x * S + 1, y * S + 1, S - 2, S - 2); });
+      if (aiming && (t - route.length) % 3 === 0 && hits <= 3) {
+        ctx.strokeStyle = col('--berry'); ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(hx * S + S, hy * S + S / 2); ctx.lineTo(target[0] * S, target[1] * S + S / 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = col('--rose'); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(target[0] * S + S / 2, target[1] * S + S / 2, S * .7, 0, Math.PI * 2); ctx.stroke();
+      }
+      tankAt(hx, hy, hd, col('--berry'), 'A');
+      tankAt(target[0], target[1], sd, hits >= 3 ? '#b9a3ad' : col('--plum'), 'B');
+      turnEl.textContent = 'turn ' + (t + 1);
+      logEl.textContent = aiming ? (hits >= 3 ? 'A wins' : 'fire!')
+        : i < 8 ? 'searching: heading to (13,12)'
+        : i < 15 ? 'enemy spotted, flanking: avoiding its front'
+        : 'approaching from its right';
+    }
+    function loop(ts) {
+      if (!running) return;
+      if (ts - last > 260) { last = ts; tick++; frame(); }
+      requestAnimationFrame(loop);
+    }
+    frame();
+    if (reduce) { tick = route.length + 3; frame(); return; }
+    new IntersectionObserver(entries => {
+      const vis = entries[0].isIntersecting;
+      if (vis && !running) { running = true; requestAnimationFrame(loop); }
+      if (!vis) running = false;
+    }).observe(cv);
+  })();
+})();
 </script>
 </body>
 </html>
