@@ -140,7 +140,7 @@ figure { margin: 0; }
 .screen .bar { display: flex; gap: 6px; padding: .6rem .8rem; border-bottom: 1px solid var(--line); background: var(--paper); align-items: center; }
 .screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .screen .bar span { font-family: var(--mono); font-size: .72rem; color: var(--plum-soft); margin-left: .5rem; }
-.screen canvas, .screen svg { width: 100%; height: auto; display: block; }
+.screen canvas, .screen svg, .screen img { width: 100%; height: auto; display: block; }
 .hud { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; color: var(--plum-soft); padding: .55rem .8rem; border-top: 1px solid var(--line); background: var(--paper); }
 .hud .log { color: var(--berry); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 figcaption { font-size: .88rem; color: var(--plum-soft); margin-top: .7rem; line-height: 1.5; }
@@ -268,7 +268,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
       <p class="role">Computer engineer. Networks, radio, and the software around them.</p>
       <div class="intro">
         <p>I spent a year at Nokia planning microwave links and watching live RAN performance. Somewhere in there I started wanting to measure the radio myself instead of only reading reports about it, so I built a small survey rig with a Raspberry Pi, an Arduino and a GPS module and went walking with it.</p>
-        <p>Lately I have been going one level lower: my newest project is a game where bots run on a RISC-V emulator I wrote, so every match is fair and can be replayed bit for bit. I'm looking for network, RF, software, AI or cloud roles in Istanbul, Ankara or Europe.</p>
+        <p>Lately I have been building games. In one, bots run on a RISC-V emulator I wrote, so every match is fair and can be replayed bit for bit. In the newest one, you run the repair team of a tiny phone company. I'm looking for network, RF, software, AI or cloud roles in Istanbul, Ankara or Europe.</p>
       </div>
       <div class="actions">
         <a class="btn solid" href="#projects">See my projects</a>
@@ -295,10 +295,57 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
     <div class="sec-head reveal">
       <span class="num">01</span>
       <h2>Projects</h2>
-      <p>Two things I built end to end, from the first line to the tests that keep them honest, and a couple of smaller ones.</p>
+      <p>Three things I built end to end, from the first idea to the tests that keep them honest, and a couple of smaller ones.</p>
     </div>
 
     <article class="feature reveal">
+      <div>
+        <p class="kind">Independent project, 2026</p>
+        <h3>Cleopatra Telecom</h3>
+        <p class="lede">A cozy browser game about running the repair team of a tiny phone company. Problems pop up around a little 3D town, and you decide who goes, how they fix it, and whether to help with your own hands.</p>
+        <p>I wanted to show what operations work actually feels like, without the jargon. A quick patch saves time now but may break again later. A proper fix is slower, but the baker remembers it. Sometimes the clinic and the wedding cake lose power at the same moment, and you can only save one. The professional terms (SLA, resolution time, escalations) only show up on the end screen.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="33">33</b><span>tests for the game rules</span></div>
+          <div class="stat"><b>1</b><span>seed replays the same day, every time</span></div>
+          <div class="stat"><b>0</b><span>outside requests, trackers or accounts</span></div>
+        </div>
+        <details class="more-info">
+          <summary>How it is built</summary>
+          <div class="body">
+            <ol>
+              <li>The rules live in a small engine with no screen, no clock and no randomness of its own. Same seed plus same choices gives the same day, so bots can play hundreds of days to check that no single choice always wins.</li>
+              <li>The 3D town is Three.js with free CC0 models. It only reads the engine's state, so the look can change without touching the rules.</li>
+              <li>The first version looked like a dashboard and nobody understood it. I threw that away twice after playtesting, until a day took one minute and every minute had a real choice.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="more-info">
+          <summary>Security and quality</summary>
+          <div class="body">
+            <p>There is no server: progress stays in your browser and is checked before it loads. The page runs under a strict Content Security Policy, every commit is tested and built by GitHub Actions before it deploys, and a browser test moves a real mouse and finger over the game to catch buttons that slide away. I built it with AI-assisted development; the design direction, playtesting and decisions are mine.</p>
+          </div>
+        </details>
+        <ul class="tags" aria-label="Built with">
+          <li>TypeScript</li><li>Three.js</li><li>Vite</li><li>Vitest</li><li>Puppeteer</li><li>GitHub Actions</li><li>GitHub Pages</li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn solid" href="https://azranazulku.github.io/noc-shift/">Play it in your browser</a>
+          <a class="btn ghost" href="https://github.com/azranazulku/noc-shift">Source on GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>day 2, 32 seconds left</span></div>
+          <picture>
+            <source srcset="cleopatra.webp" type="image/webp">
+            <img src="cleopatra.jpg" width="960" height="720" loading="lazy" alt="The game's 3D town with a choice card: save the clinic's vaccines or the bakery's wedding cake, only one can get power now">
+          </picture>
+        </div>
+        <figcaption>A real screenshot from day 2. Two short days are playable now, three more are on the way.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature flip reveal">
       <div>
         <p class="kind">Independent project, 2026</p>
         <h3>Bot Arena</h3>
@@ -344,7 +391,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
       </figure>
     </article>
 
-    <article class="feature flip reveal">
+    <article class="feature reveal">
       <div>
         <p class="kind">Independent project, 2026</p>
         <h3>RF Coverage Survey</h3>
@@ -463,7 +510,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
     </div>
     <div class="skills">
       <div class="skill reveal"><h3>Networks and radio</h3><ul class="chips"><li>4G/LTE and 5G RAN planning</li><li>RF optimization</li><li>Propagation models</li><li>Microwave link budgets</li><li>TCP/IP</li><li>OSPF</li><li>BGP</li><li>VLAN</li><li>IP/MPLS</li><li>Wavence</li><li>NSP</li><li>NFM-P</li></ul></div>
-      <div class="skill reveal d1"><h3>Software</h3><ul class="chips"><li>Python</li><li>Rust</li><li>C#</li><li>C++</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>Axum</li><li>Angular</li><li>WebAssembly</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+      <div class="skill reveal d1"><h3>Software</h3><ul class="chips"><li>Python</li><li>Rust</li><li>C#</li><li>C++</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>Axum</li><li>Angular</li><li>WebAssembly</li><li>Three.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
       <div class="skill reveal d2"><h3>Systems and security</h3><ul class="chips"><li>RISC-V</li><li>Emulators</li><li>Sandboxing</li><li>Fuzzing</li><li>OAuth</li><li>Linux</li><li>systemd</li><li>SSH</li></ul></div>
       <div class="skill reveal"><h3>Cloud and DevOps</h3><ul class="chips"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>AWS</li><li>Azure</li><li>GitHub Actions</li><li>CodeQL</li><li>Dependabot</li></ul></div>
       <div class="skill reveal d1"><h3>AI and data</h3><ul class="chips"><li>scikit-learn</li><li>Deep learning</li><li>Computer vision</li><li>Multimodal models</li><li>Spatial cross-validation</li><li>Gemini API</li><li>Azure AI</li></ul></div>
