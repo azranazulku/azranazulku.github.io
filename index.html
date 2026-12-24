@@ -147,7 +147,7 @@ figcaption { font-size: .88rem; color: var(--plum-soft); margin-top: .7rem; line
 .legend { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--plum-soft); margin-top: .7rem; }
 .legend .ramp { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F9D5E0, #F2A7BB, #C4788A, #A85070, #6e2b45); }
 
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.4rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 2.4rem; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; transition: transform .3s ease, border-color .3s, box-shadow .3s; }
 .card:hover { transform: translateY(-4px); border-color: var(--rose); box-shadow: 0 18px 36px -26px rgba(168,80,112,.55); }
 .card .kind { font-family: var(--mono); color: var(--berry); font-size: .8rem; }
@@ -177,6 +177,10 @@ section.alt .job::before { background: var(--paper); }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .chips li { font-size: .85rem; color: var(--plum-soft); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; transition: background .2s, color .2s, border-color .2s; }
 .chips li:hover { background: var(--blush); border-color: var(--rose); color: var(--plum); }
+
+section.alt .skill { background: var(--cream); }
+section.alt .chips li { background: var(--paper); }
+section.alt .chips li:hover { background: var(--blush); }
 
 /* certs + life */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
@@ -250,8 +254,9 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
     <a class="nav-name" href="#top">cleopatra</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navList"><span></span><span></span><span></span></button>
     <ul id="navList">
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#work">Experience</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#music">Music</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -265,9 +270,9 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
     <div>
       <p class="hello">hello, world<span class="caret" aria-hidden="true"></span></p>
       <h1>Azra Naz <em>Ülkü</em></h1>
-      <p class="role">Computer engineer. Networks, radio, and the software around them.</p>
+      <p class="role">Computer engineer. Network and RF engineering, software and AI development.</p>
       <div class="intro">
-        <p>I spent a year at Nokia planning microwave links and watching live RAN performance. Somewhere in there I started wanting to measure the radio myself instead of only reading reports about it, so I built a small survey rig with a Raspberry Pi, an Arduino and a GPS module and went walking with it.</p>
+        <p>I spent eleven months at Nokia, first designing microwave links and then working on 4G/5G network planning. Somewhere in there I started wanting to measure the radio myself instead of only reading reports about it, so I built a small survey rig with a Raspberry Pi, an Arduino and a GPS module and went walking with it.</p>
         <p>Lately I have been building games. In one, bots run on a RISC-V emulator I wrote, so every match is fair and can be replayed bit for bit. In the newest one, you run the repair team of a tiny phone company. I'm looking for network, RF, software, AI or cloud roles in Istanbul, Ankara or Europe.</p>
       </div>
       <div class="actions">
@@ -290,13 +295,179 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
   </div>
 </header>
 
-<section id="projects">
+<section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="num">01</span>
-      <h2>Projects</h2>
-      <p>Three things I built end to end, from the first idea to the tests that keep them honest, and a couple of smaller ones.</p>
+      <h2>Experience</h2>
     </div>
+    <div class="timeline" id="timeline">
+      <span class="fill" id="timelineFill" aria-hidden="true"></span>
+      <div class="job reveal">
+        <div class="when">Jan 2026 to Apr 2026<br>Ankara</div>
+        <div>
+          <h3>Nokia</h3>
+          <p class="title">Network Planning &amp; Optimization Engineer Trainee</p>
+          <ul>
+            <li>Supported 4G/5G RAN and IP transport planning, including coverage, capacity and routing analysis across multi-site topologies.</li>
+            <li>Followed live network KPIs and helped senior engineers with root-cause troubleshooting, VLAN and routing checks, and parameter tuning.</li>
+            <li>Wrote network architecture documentation and engineering reports to Nokia's standards.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">May 2025 to Jan 2026<br>Ankara</div>
+        <div>
+          <h3>Nokia</h3>
+          <p class="title">Microwave Services Trainee</p>
+          <ul>
+            <li>Designed microwave radio links end to end: link budgets, frequency planning and path profiles.</li>
+            <li>Commissioned and integrated Wavence equipment using Nokia NSP and NFM-P.</li>
+            <li>Did radio link configuration, troubleshooting and documentation on a communications network project delivered to Havelsan.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Jul 2024 to Sep 2024<br>Ankara</div>
+        <div>
+          <h3>Business Intelligence Bridge</h3>
+          <p class="title">Software Development Intern</p>
+          <ul>
+            <li>Built features for an HR web app with Angular, TypeScript, C# and PostgreSQL.</li>
+            <li>Designed database schemas and REST integrations, and took part in code reviews in a Scrum team.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Jul 2023 to Aug 2023</div>
+        <div>
+          <h3>BYGO</h3>
+          <p class="title">Web Development Intern</p>
+          <ul>
+            <li>Built responsive front-end screens and connected them to backend REST services.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">02</span>
+      <h2>Certifications and education</h2>
+    </div>
+    <div class="two">
+      <div class="reveal">
+        <h3>Certifications and training</h3>
+        <ul class="list">
+          <li><div class="name">Nokia NCSA: Single RAN (SRAN) Solution</div><div class="meta">Certification exam, 4G/5G radio access networks. Feb 2026</div></li>
+          <li><div class="name">Nokia UBT Microwave Network Design Configurations</div><div class="meta">Exam, Wavence microwave radio. Dec 2025</div></li>
+          <li><div class="name">Networking Basics</div><div class="meta">Course, Cisco Networking Academy</div></li>
+        </ul>
+      </div>
+      <div class="reveal d1">
+        <h3>Education</h3>
+        <ul class="list">
+          <li><div class="name">B.Sc. in Computer Engineering</div><div class="meta">Atılım University, Ankara. Graduated Jun 2026</div></li>
+          <li><div class="name">Relevant coursework</div><div class="meta">Data Structures, Algorithms, Computer Networks, Operating Systems, Software Engineering, C/C++, Java, Programming Languages</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">03</span>
+      <h2>Projects</h2>
+      <p>Three things I built end to end, from the first idea to the tests that keep them honest, and a few smaller ones.</p>
+    </div>
+
+    <article class="feature reveal">
+      <div>
+        <p class="kind">Independent project, Dec 2026</p>
+        <h3>RF Coverage Survey</h3>
+        <p class="lede">Can a machine learning model predict Wi-Fi signal strength better than the textbook propagation models, and does that still hold when you test it fairly?</p>
+        <p>I built the whole system to find out, from the GPS wiring to the evaluation.</p>
+        <ul class="points">
+          <li>A Raspberry Pi 4 reads GPS from an Arduino and NEO-6M module and logs signal strength, satellites and HDOP every second.</li>
+          <li>I control it from my phone: start a walk, hold still for repeatability tests, check the weather and the Pi's power and temperature.</li>
+          <li>The dashboard compares Random Forest, Gradient Boosting, kNN and Linear Regression with a fitted log-distance line and uncalibrated Okumura-Hata, COST-231 Hata and free-space formulas, using spatial cross-validation so the models can't cheat by memorising nearby points.</li>
+          <li>Every push runs tests and security scans: Ruff, Bandit, pip-audit, Gitleaks and CodeQL.</li>
+        </ul>
+        <ul class="tags" aria-label="Built with">
+          <li>Python</li><li>Flask</li><li>scikit-learn</li><li>SQLite</li><li>Leaflet</li><li>Raspberry Pi 4</li><li>Arduino</li><li>NEO-6M GPS</li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn solid" href="https://github.com/azranazulku/rf-coverage-project">Open on GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>survey walk</span></div>
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="walkTitle">
+            <title id="walkTitle">Sketch of a survey walk: readings get weaker as the path moves away from the hotspot</title>
+            <g id="grid" stroke="#EBD3DA" stroke-width="1"></g>
+            <g id="dots"></g>
+            <circle cx="70" cy="230" r="9" fill="#2D1B25"/>
+            <circle class="pulse" cx="70" cy="230" r="20" fill="none" stroke="#2D1B25" stroke-width="1.2" opacity=".35"/>
+            <circle cx="70" cy="230" r="34" fill="none" stroke="#2D1B25" stroke-width="1" opacity=".18"/>
+            <text x="70" y="275" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#5a4150">hotspot</text>
+          </svg>
+        </div>
+        <div class="legend"><span>weak</span><span class="ramp" aria-hidden="true"></span><span>strong</span></div>
+        <figcaption>How a walk looks on the map: each dot is one GPS-tagged reading, coloured by signal strength. Drawn for this page, not real data.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature flip reveal">
+      <div>
+        <p class="kind">Independent project, Dec 2026</p>
+        <h3>Bot Arena</h3>
+        <p class="lede">A programming game: you write a tank bot in C or Rust, and it fights other bots inside a RISC-V emulator built for this project.</p>
+        <p>Running strangers' code safely is the whole point. The emulator is the cage: a bot can only reach the outside through five system calls, every bot gets the same instruction budget per turn, and the same seed always plays the same match, so replays and cheat checks come for free.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="49">49</b><span>of 51 official RV32I/RV32M tests passed</span></div>
+          <div class="stat"><b data-count="100000">100,000</b><span>instructions per turn, for everyone</span></div>
+          <div class="stat"><b>0</b><span>network access for bot code</span></div>
+        </div>
+        <details class="more-info">
+          <summary>How a match works</summary>
+          <div class="body">
+            <ol>
+              <li>Each turn, both bots read what their tank can see through a <code>get_state</code> call.</li>
+              <li>They think inside their own emulated machine until they pick an action or run out of budget.</li>
+              <li>The engine applies both moves at once, movement first and then shots.</li>
+              <li>The replay stores only the seed and the moves, and the browser plays it back with the same engine compiled to WebAssembly.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="more-info">
+          <summary>Security, since bots are untrusted</summary>
+          <div class="body">
+            <p>The emulator has no unsafe Rust and turns every bad instruction or memory access into a trap instead of a crash. It is fuzzed on every push. In the full version, bots run in a separate container with no network, no secrets and no access to stored files, and each match gets its own process with time and memory limits. Login is GitHub OAuth with state and PKCE, sessions are hashed, and every change needs a CSRF token.</p>
+          </div>
+        </details>
+        <ul class="tags" aria-label="Built with">
+          <li>Rust</li><li>RISC-V</li><li>WebAssembly</li><li>Angular</li><li>Axum</li><li>PostgreSQL</li><li>Docker Compose</li><li>GitHub Actions</li><li>cargo-fuzz</li>
+        </ul>
+        <div class="actions" style="margin-top:0">
+          <a class="btn solid" href="https://azranazulku.github.io/bot-arena/">Play it in your browser</a>
+          <a class="btn ghost" href="https://github.com/azranazulku/bot-arena">Source on GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>hunter vs spinner, seed 2</span></div>
+          <canvas id="arena" width="480" height="480" role="img" aria-label="Animated sketch of a match: one tank circles around and fires at another tank that keeps turning in place"></canvas>
+          <div class="hud" aria-hidden="true"><span id="turn">turn 1</span><span class="log" id="log">searching: heading to (12,12)</span></div>
+        </div>
+        <figcaption>A loop drawn for this page to show the idea. The real matches are in the playground, where you can upload your own bot.</figcaption>
+      </figure>
+    </article>
 
     <article class="feature reveal">
       <div>
@@ -345,207 +516,81 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
       </figure>
     </article>
 
-    <article class="feature flip reveal">
-      <div>
-        <p class="kind">Independent project, 2026</p>
-        <h3>Bot Arena</h3>
-        <p class="lede">A programming game: you write a tank bot in C or Rust, and it fights other bots inside a RISC-V emulator built for this project.</p>
-        <p>Running strangers' code safely is the whole point. The emulator is the cage: a bot can only reach the outside through five system calls, every bot gets the same instruction budget per turn, and the same seed always plays the same match, so replays and cheat checks come for free.</p>
-        <div class="stats">
-          <div class="stat"><b data-count="49">49</b><span>of 51 official RISC-V tests passed</span></div>
-          <div class="stat"><b data-count="100000">100,000</b><span>instructions per turn, for everyone</span></div>
-          <div class="stat"><b>0</b><span>network access for bot code</span></div>
-        </div>
-        <details class="more-info">
-          <summary>How a match works</summary>
-          <div class="body">
-            <ol>
-              <li>Each turn, both bots read what their tank can see through a <code>get_state</code> call.</li>
-              <li>They think inside their own emulated machine until they pick an action or run out of budget.</li>
-              <li>The engine applies both moves at once, movement first and then shots.</li>
-              <li>The replay stores only the seed and the moves, and the browser plays it back with the same engine compiled to WebAssembly.</li>
-            </ol>
-          </div>
-        </details>
-        <details class="more-info">
-          <summary>Security, since bots are untrusted</summary>
-          <div class="body">
-            <p>The emulator has no unsafe Rust and turns every bad instruction or memory access into a trap instead of a crash. It is fuzzed on every push. In the full version, bots run in a separate container with no network, no secrets and no access to stored files, and each match gets its own process with time and memory limits. Login is GitHub OAuth with state and PKCE, sessions are hashed, and every change needs a CSRF token.</p>
-          </div>
-        </details>
-        <ul class="tags" aria-label="Built with">
-          <li>Rust</li><li>RISC-V</li><li>WebAssembly</li><li>Angular</li><li>Axum</li><li>PostgreSQL</li><li>Docker Compose</li><li>GitHub Actions</li><li>cargo-fuzz</li>
-        </ul>
-        <div class="actions" style="margin-top:0">
-          <a class="btn solid" href="https://azranazulku.github.io/bot-arena/">Play it in your browser</a>
-          <a class="btn ghost" href="https://github.com/azranazulku/bot-arena">Source on GitHub</a>
-        </div>
-      </div>
-      <figure>
-        <div class="screen">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>hunter vs spinner, seed 2</span></div>
-          <canvas id="arena" width="480" height="480" role="img" aria-label="Animated sketch of a match: one tank circles around and fires at another tank that keeps turning in place"></canvas>
-          <div class="hud" aria-hidden="true"><span id="turn">turn 1</span><span class="log" id="log">searching: heading to (12,12)</span></div>
-        </div>
-        <figcaption>A loop drawn for this page to show the idea. The real matches are in the playground, where you can upload your own bot.</figcaption>
-      </figure>
-    </article>
-
-    <article class="feature reveal">
-      <div>
-        <p class="kind">Independent project, 2026</p>
-        <h3>RF Coverage Survey</h3>
-        <p class="lede">Can a machine learning model predict Wi-Fi signal strength better than the textbook propagation models, and does that still hold when you test it fairly?</p>
-        <p>I built the whole system to find out, from the GPS wiring to the evaluation.</p>
-        <ul class="points">
-          <li>A Raspberry Pi 4 reads GPS from an Arduino and NEO-6M module and logs signal strength, satellites and HDOP every second.</li>
-          <li>I control it from my phone: start a walk, hold still for repeatability tests, check the weather and the Pi's power and temperature.</li>
-          <li>The dashboard compares Random Forest, kNN and friends against Okumura-Hata, COST-231, free-space loss and a fitted log-distance line, using spatial cross-validation so the models can't cheat by memorising nearby points.</li>
-          <li>Every push runs tests and security scans: Ruff, Bandit, pip-audit, Gitleaks and CodeQL.</li>
-        </ul>
-        <ul class="tags" aria-label="Built with">
-          <li>Python</li><li>Flask</li><li>scikit-learn</li><li>SQLite</li><li>Leaflet</li><li>Raspberry Pi 4</li><li>Arduino</li><li>NEO-6M GPS</li>
-        </ul>
-        <div class="actions" style="margin-top:0">
-          <a class="btn solid" href="https://github.com/azranazulku/rf-coverage-project">Open on GitHub</a>
-        </div>
-      </div>
-      <figure>
-        <div class="screen">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>survey walk</span></div>
-          <svg viewBox="0 0 400 300" role="img" aria-labelledby="walkTitle">
-            <title id="walkTitle">Sketch of a survey walk: readings get weaker as the path moves away from the hotspot</title>
-            <g id="grid" stroke="#EBD3DA" stroke-width="1"></g>
-            <g id="dots"></g>
-            <circle cx="70" cy="230" r="9" fill="#2D1B25"/>
-            <circle class="pulse" cx="70" cy="230" r="20" fill="none" stroke="#2D1B25" stroke-width="1.2" opacity=".35"/>
-            <circle cx="70" cy="230" r="34" fill="none" stroke="#2D1B25" stroke-width="1" opacity=".18"/>
-            <text x="70" y="275" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#5a4150">hotspot</text>
-          </svg>
-        </div>
-        <div class="legend"><span>weak</span><span class="ramp" aria-hidden="true"></span><span>strong</span></div>
-        <figcaption>How a walk looks on the map: each dot is one GPS-tagged reading, coloured by signal strength. Drawn for this page, not real data.</figcaption>
-      </figure>
-    </article>
-
     <div class="cards">
       <article class="card reveal">
         <p class="kind">Graduation project, Atılım University</p>
         <h3>X-Cardia</h3>
         <p>Heart disease risk prediction that looks at a chest X-ray and the patient's clinical data together. I built the deep learning models and the FastAPI backend behind a mobile-first interface.</p>
-        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Deep learning</li><li>Computer vision</li></ul>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Computer vision</li></ul>
       </article>
       <article class="card reveal d1">
         <p class="kind">Internal tool at Nokia</p>
-        <h3>Field Form App</h3>
-        <p>A Power Apps form for field and planning engineers. Each submission goes straight into SharePoint, starts an approval chain and sends the email alerts, so nobody retypes anything.</p>
+        <h3>Evaluation Form Automation</h3>
+        <p>I automated evaluation forms for line managers at Nokia, so they can submit them easily and stay in touch with each other through automatic email notifications.</p>
         <ul class="tags" aria-label="Built with"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li></ul>
+      </article>
+      <article class="card reveal d2">
+        <p class="kind">Microsoft, Mar 2024</p>
+        <h3>Women in AI Hackathon</h3>
+        <p>Our team prototyped and pitched an AI solution using Azure AI services, prompt engineering and responsible AI principles.</p>
+        <ul class="tags" aria-label="Built with"><li>Azure AI</li><li>Prompt engineering</li></ul>
       </article>
     </div>
   </div>
 </section>
 
-<section id="work" class="alt">
+<section id="skills" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">02</span>
-      <h2>Experience</h2>
-    </div>
-    <div class="timeline" id="timeline">
-      <span class="fill" id="timelineFill" aria-hidden="true"></span>
-      <div class="job reveal">
-        <div class="when">Jan 2026 to Apr 2026<br>Ankara</div>
-        <div>
-          <h3>Nokia</h3>
-          <p class="title">Network Planning &amp; Optimization Engineer Trainee</p>
-          <ul>
-            <li>Worked on 4G/5G RAN and IP transport planning, including coverage, capacity and routing analysis across multi-site topologies.</li>
-            <li>Followed live network KPIs and helped senior engineers with root-cause troubleshooting, VLAN and routing checks, and parameter tuning.</li>
-            <li>Wrote network architecture documentation and engineering reports to Nokia's standards.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="when">May 2025 to Jan 2026<br>Ankara</div>
-        <div>
-          <h3>Nokia</h3>
-          <p class="title">Microwave Engineering Trainee</p>
-          <ul>
-            <li>Designed microwave radio links end to end: link budgets, frequency planning and path profiles.</li>
-            <li>Commissioned and integrated Wavence equipment using Nokia NSP and NFM-P.</li>
-            <li>Did radio link configuration, troubleshooting and documentation on a communications network project delivered to Havelsan.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="when">Jul 2024 to Sep 2024<br>Ankara</div>
-        <div>
-          <h3>Business Intelligence Bridge</h3>
-          <p class="title">Software Development Intern</p>
-          <ul>
-            <li>Built features for an HR web app with Angular, TypeScript, C# and PostgreSQL.</li>
-            <li>Designed database schemas and REST integrations, and took part in code reviews in a Scrum team.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="when">Jul 2023 to Aug 2023</div>
-        <div>
-          <h3>BYGO</h3>
-          <p class="title">Web Development Intern</p>
-          <ul>
-            <li>Built responsive front-end screens and connected them to backend REST services.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="num">03</span>
-      <h2>Skills</h2>
+      <span class="num">04</span>
+      <h2>Technical skills</h2>
     </div>
     <div class="skills">
-      <div class="skill reveal"><h3>Networks and radio</h3><ul class="chips"><li>4G/LTE and 5G RAN planning</li><li>RF optimization</li><li>Propagation models</li><li>Microwave link budgets</li><li>TCP/IP</li><li>OSPF</li><li>BGP</li><li>VLAN</li><li>IP/MPLS</li><li>Wavence</li><li>NSP</li><li>NFM-P</li></ul></div>
-      <div class="skill reveal d1"><h3>Software</h3><ul class="chips"><li>Python</li><li>Rust</li><li>C#</li><li>C++</li><li>Java</li><li>TypeScript</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>Axum</li><li>Angular</li><li>WebAssembly</li><li>Three.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
-      <div class="skill reveal d2"><h3>Systems and security</h3><ul class="chips"><li>RISC-V</li><li>Emulators</li><li>Sandboxing</li><li>Fuzzing</li><li>OAuth</li><li>Linux</li><li>systemd</li><li>SSH</li></ul></div>
-      <div class="skill reveal"><h3>Cloud and DevOps</h3><ul class="chips"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>AWS</li><li>Azure</li><li>GitHub Actions</li><li>CodeQL</li><li>Dependabot</li></ul></div>
-      <div class="skill reveal d1"><h3>AI and data</h3><ul class="chips"><li>scikit-learn</li><li>Deep learning</li><li>Computer vision</li><li>Multimodal models</li><li>Spatial cross-validation</li><li>Gemini API</li><li>Azure AI</li></ul></div>
-      <div class="skill reveal d2"><h3>Hardware</h3><ul class="chips"><li>Raspberry Pi</li><li>Arduino</li><li>GPS and NMEA</li><li>Serial and UART</li></ul></div>
+      <div class="skill reveal"><h3>Telecom and RF</h3><ul class="chips"><li>4G/LTE and 5G NR</li><li>Single RAN (SRAN)</li><li>Carrier Aggregation</li><li>Coverage and capacity planning</li><li>RAN KPI monitoring</li><li>RAN parameter optimization</li><li>Okumura-Hata</li><li>COST-231 Hata</li><li>Log-distance</li></ul></div>
+      <div class="skill reveal d1"><h3>Microwave and Nokia</h3><ul class="chips"><li>Link design</li><li>Link budget</li><li>Frequency planning</li><li>Path profile analysis</li><li>Wavence (UBT)</li><li>NSP</li><li>NFM-P</li></ul></div>
+      <div class="skill reveal d2"><h3>IP networking</h3><ul class="chips"><li>TCP/IP</li><li>VLAN</li><li>IP transport planning</li><li>IP routing fundamentals (OSPF, BGP)</li><li>IP/MPLS fundamentals</li></ul></div>
+      <div class="skill reveal"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>Rust</li><li>C</li><li>C++ (coursework)</li><li>Java (coursework)</li></ul></div>
+      <div class="skill reveal d1"><h3>Web and databases</h3><ul class="chips"><li>Angular</li><li>HTML/CSS</li><li>REST APIs</li><li>FastAPI</li><li>Flask</li><li>WebAssembly</li><li>Three.js</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+      <div class="skill reveal d2"><h3>AI and ML</h3><ul class="chips"><li>scikit-learn</li><li>PyTorch</li><li>NumPy</li><li>Computer vision</li><li>Multimodal learning</li></ul></div>
+      <div class="skill reveal"><h3>DevOps and security</h3><ul class="chips"><li>Git</li><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>pytest</li><li>CodeQL</li><li>Fuzz testing</li><li>OAuth 2.0</li></ul></div>
+      <div class="skill reveal d1"><h3>Embedded and systems</h3><ul class="chips"><li>Linux</li><li>systemd</li><li>SSH</li><li>Raspberry Pi 4</li><li>Arduino Uno</li><li>GPS (NMEA)</li><li>Serial/UART</li><li>RISC-V</li></ul></div>
+      <div class="skill reveal d2"><h3>Tools and methods</h3><ul class="chips"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li><li>Azure AI Services</li><li>Visual Studio</li><li>DBeaver</li><li>Agile/Scrum</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="certs" class="alt">
-  <div class="wrap two">
-    <div class="reveal">
-      <h3>Certificates</h3>
-      <ul class="list">
-        <li><div class="name">NCSA SRAN Solution Certification</div><div class="meta">Nokia, GS40-SRAN exam, Feb 2026</div></li>
-        <li><div class="name">UBT Microwave Network Design, Configurations</div><div class="meta">Nokia, Dec 2025</div></li>
-        <li><div class="name">4G Radio Planning, Advanced</div><div class="meta">Nokia verified badge, Jul 2025</div></li>
-        <li><div class="name">Women in AI Hackathon</div><div class="meta">Microsoft and Coderspace, Mar 2024. We built and pitched an AI solution on Azure in a weekend.</div></li>
-      </ul>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">05</span>
+      <h2>Languages and interests</h2>
     </div>
-    <div class="reveal d1">
-      <h3>Outside of work</h3>
-      <ul class="list">
+    <div class="two">
+      <div class="reveal">
+        <h3>Languages</h3>
+        <ul class="list">
+          <li><div class="name">Turkish</div><div class="meta">Native</div></li>
+          <li><div class="name">English</div><div class="meta">C1, advanced</div></li>
+          <li><div class="name">German</div><div class="meta">A2</div></li>
+        </ul>
+      </div>
+      <div class="reveal d1">
+        <h3>Outside of work</h3>
+        <ul class="list">
         <li><div class="name">Volleyball</div><div class="meta">I play competitively. It's where I switch my head off.</div></li>
         <li><div class="name">Orienteering</div><div class="meta">Registered athlete since high school. A map, a compass and bad terrain, which may explain the GPS project.</div></li>
         <li><div class="name">Crochet</div><div class="meta">Usually something small and round. Ask me about yarn for amigurumi.</div></li>
       </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="music">
+<section id="music" class="alt">
   <div class="wrap music">
     <div class="reveal">
       <div class="sec-head" style="margin-bottom:1.2rem">
-        <span class="num">04</span>
+        <span class="num">06</span>
         <h2>On repeat</h2>
       </div>
       <p class="note">Indie pop, lo-fi, a bit of chill R&amp;B, and whatever I had on during the last late-night debugging session. Recommendations are welcome.</p>
@@ -611,7 +656,7 @@ footer { padding: 2rem 0; text-align: center; color: var(--plum-soft); font-size
       links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['projects', 'work', 'skills', 'music', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+  ['work', 'certs', 'projects', 'skills', 'music', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
   // Reveal on scroll.
   const reveals = document.querySelectorAll('.reveal');
